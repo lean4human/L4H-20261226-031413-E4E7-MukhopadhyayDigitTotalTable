@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The digit list for zero is empty and contributes zero.",
+      "clause": "digits",
+      "conclusion": "The orientation of the digit list has no effect on its sum.",
+      "definitions": "The sum is over the ordinary decimal digits of the integer being evaluated.",
+      "dependencies": "The pinned declaration Nat.digits at lines seventy-seven through eighty implements this list.",
+      "hypotheses": "The argument ranges over the nonnegative integers below the candidate.",
+      "nonvacuity": "The decimal digits of twelve independently give a sum of three.",
+      "quantifiers": "Every summand uses its own natural-number argument and the same base ten.",
+      "scope_and_credit": "The digit-sum operation is that specified in Mukhopadhyay's defining line.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For candidate one the intended positive range is empty and the total is zero.",
+      "clause": "range",
+      "conclusion": "Adding the extra zero summand preserves precisely the intended preceding total.",
+      "definitions": "List.range starts at zero and stops just before its supplied argument.",
+      "dependencies": "The computation uses natural list mapping and natural addition with no truncation.",
+      "hypotheses": "The membership predicate separately requires the candidate to be positive.",
+      "nonvacuity": "Directly summing one through six yields the reported total at seven.",
+      "quantifiers": "For each candidate k the summation includes every smaller positive integer.",
+      "scope_and_credit": "The source defining line starts at one and stops at the preceding integer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One passes with a zero total while zero is excluded by the first conjunct.",
+      "clause": "divides",
+      "conclusion": "Both the sign condition and the divisibility condition are present.",
+      "definitions": "Natural divisibility requires the preceding total to be a multiple of the candidate.",
+      "dependencies": "The Lean divisibility relation matches the usual natural-number relation.",
+      "hypotheses": "The candidate is required to be at least one and so cannot be zero.",
+      "nonvacuity": "Twelve passes because forty-eight is four times twelve.",
+      "quantifiers": "The relation is evaluated independently at each tested candidate k.",
+      "scope_and_credit": "Mukhopadhyay gives the exact membership rule applying to each of the three proposals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first entry one passes with zero sum and the last entry five hundred is included.",
+      "clause": "first",
+      "conclusion": "The first block of literals is exactly the first data row in order.",
+      "definitions": "This segment contains the twenty-two displayed entries from one through five hundred.",
+      "dependencies": "The source list and the independent table use the same increasing index order.",
+      "hypotheses": "They are interpreted as positive members under the defining rule.",
+      "nonvacuity": "Exact enumeration checked the full segment, including the nearby members 180 and 181.",
+      "quantifiers": "Every element in the first data row is included in the same candidate list.",
+      "scope_and_credit": "The data originate in Mukhopadhyay's entry and revision five credits Fröhlich's extension.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The segment follows 500 and precedes 2000 without omitting either neighboring row.",
+      "clause": "middle",
+      "conclusion": "The Lean literals match the second data row in both order and values.",
+      "definitions": "The middle row starts at 540 and ends at 1563.",
+      "dependencies": "The fixed data row is cross-checked by the corresponding linked table rows.",
+      "hypotheses": "The endpoints of this internal block are included in the stated positive interval.",
+      "nonvacuity": "The independently evaluated digit sums reproduce each of these fifteen members.",
+      "quantifiers": "The list membership test includes every value in the second source row.",
+      "scope_and_credit": "This is the second printed data row in revision forty-two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inclusive cutoff equals the final literal 8180.",
+      "clause": "last",
+      "conclusion": "The fifteen literals complete the initial list of fifty-two distinct integers.",
+      "definitions": "The last segment starts at 2000 and ends at 8180.",
+      "dependencies": "Integer division and a separately maintained running digit total check the last segment.",
+      "hypotheses": "No restriction on the number of nonzero digits is imposed on these candidates.",
+      "nonvacuity": "The preceding digit sum there is 139060, which is seventeen times 8180.",
+      "quantifiers": "The list includes all candidates reported in the third source row.",
+      "scope_and_credit": "The data match the third printed row and the beginning of Bottomley's longer table.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero has both predicates false and 8180 has both predicates true.",
+      "clause": "cutoff",
+      "conclusion": "Both every listed entry and the exclusion of every intervening candidate are required.",
+      "definitions": "The left side is membership under the rule and the right side is literal list membership.",
+      "dependencies": "The upper bound follows from the last displayed entry and requires no extrapolation.",
+      "hypotheses": "The outer guard limits the biconditional to at most 8180.",
+      "nonvacuity": "Checking every positive candidate through 8180 produced exactly the displayed list.",
+      "quantifiers": "The biconditional ranges over every natural number through the final literal.",
+      "scope_and_credit": "Only the initial segment stated in revision forty-two is asserted by the Lean target.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d6b0f9c6b34b96c405ed0eae7a5148c0ad663da67ad457e6bb293879eadf4022",
+  "repository": "lean4human/L4H-20261226-031413-E4E7-MukhopadhyayDigitTotalTable",
+  "reviewer_operation": "site-review-j8ZF8h6x-XpjO4yvDNlp07xSxkxF3IqyLheRKtxlNNY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The decimal-digit definition, strict preceding range and positive divisibility predicate agree in the source, both publication languages and Lean. Exact integer enumeration through 8180 reproduces every displayed value and all exclusions. The fixed data and the first fifty-two rows of the linked file match in ordered sequence.",
+  "source_digest": "eac39c65f161932b098c2ac0b0d87623bc34da889c4ba596a20fdfc06efc1a27",
+  "target_id": "proposition"
+}

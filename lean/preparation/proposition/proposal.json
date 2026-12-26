@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "sum of the digits",
+      "id": "digits",
+      "lean_fragment": "(Nat.digits 10 j).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1, 2, 3, ... up to (k - 1)",
+      "id": "range",
+      "lean_fragment": "((List.range k).map (fun j => (Nat.digits 10 j).sum)).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is divisible by k",
+      "id": "divides",
+      "lean_fragment": "1 ≤ k ∧ k ∣ precedingDigitTotal k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1,3,5,7,9,12,15,20,27,40,45,60,63,80,81,100,180,181,300,360,363,500,",
+      "id": "first",
+      "lean_fragment": "1,3,5,7,9,12,15,20,27,40,45,60,63,80,81,100,180,181,300,360,363,500,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "540,545,700,720,727,900,909,912,915,1137,1140,1200,1500,1560,1563,",
+      "id": "middle",
+      "lean_fragment": "540,545,700,720,727,900,909,912,915,1137,1140,1200,1500,1560,1563,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2000,2700,2720,2727,4000,4500,4540,4545,6000,6300,6360,6363,8000,8100,8180",
+      "id": "last",
+      "lean_fragment": "2000,2700,2720,2727,4000,4500,4540,4545,6000,6300,6360,6363,8000,8100,8180",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "8180",
+      "id": "cutoff",
+      "lean_fragment": "∀ k : ℕ, k ≤ 8180 → (dividesDigitTotal k ↔ k ∈ initialDivisors)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-692d4d5a2c46a642dc6752b9646a3437523662fd",
+  "reading": {
+    "en": {
+      "contribution": "This initial segment specifies the passing values and excludes all intervening integers through its last entry.",
+      "credit": "Debapriyay Mukhopadhyay gave the initial list and Felix Fröhlich extended it. Henry Bottomley supplied a longer table.",
+      "motivation": "The sum stops just before the number being tested. Stopping one step later changes the list.",
+      "statement": "The first $52$ positive integers dividing the total decimal digit sum of all smaller positive integers, in increasing order, are\n\n$1, 3, 5, 7, 9, 12$  \n$15, 20, 27, 40, 45, 60$  \n$63, 80, 81, 100, 180, 181$  \n$300, 360, 363, 500, 540, 545$  \n$700, 720, 727, 900, 909, 912$  \n$915, 1137, 1140, 1200, 1500, 1560$  \n$1563, 2000, 2700, 2720, 2727, 4000$  \n$4500, 4540, 4545, 6000, 6300, 6360$  \n$6363, 8000, 8100, 8180$",
+      "title": "The first integers dividing the total digit sum of all smaller positive integers"
+    },
+    "zh": {
+      "contribution": "这段初值既列出合格的整数，也排除了截至末项的所有遗漏可能。",
+      "credit": "Debapriyay Mukhopadhyay 列出初值，Felix Fröhlich 续列了后面的项。Henry Bottomley 提供了更长的附表。",
+      "motivation": "求和在待检验的整数之前停止。若把这个数也算进去，得到的数列就会改变。",
+      "statement": "能整除所有较小正整数的十进制数位和之和的正整数，从小到大排列，前 $52$ 项如下。\n\n$1, 3, 5, 7, 9, 12$  \n$15, 20, 27, 40, 45, 60$  \n$63, 80, 81, 100, 180, 181$  \n$300, 360, 363, 500, 540, 545$  \n$700, 720, 727, 900, 909, 912$  \n$915, 1137, 1140, 1200, 1500, 1560$  \n$1563, 2000, 2700, 2720, 2727, 4000$  \n$4500, 4540, 4545, 6000, 6300, 6360$  \n$6363, 8000, 8100, 8180$",
+      "title": "能整除所有较小正整数数位和之和的首批整数"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-031413-E4E7-MukhopadhyayDigitTotalTable",
+  "review_scope": {
+    "boundary_cases": "One has an empty sum. Zero is excluded by the membership predicate. The final value belongs to the range.",
+    "correspondence": {
+      "conclusion": "Membership up to the endpoint agrees exactly with the printed list.",
+      "correspondence": "The constants form a strictly increasing list without repetitions. The biconditional checks every member and excludes extra integers through the cutoff.",
+      "definitions": "For a positive integer take all nonnegative integers strictly below it and sum their decimal digits. The extra zero contributes the empty sum. Require the positive integer to divide the resulting sum.",
+      "hypotheses": "For $k\\ge 1$ an integer, let $s(j)$ be the sum of the ordinary decimal digits of $j$ and put $T(k)=\\sum_{j=1}^{k-1}s(j)$, with $T(1)=0$. Call $k$ a member if $k\\mid T(k)$.",
+      "reviewer": "site-review-j8ZF8h6x-XpjO4yvDNlp07xSxkxF3IqyLheRKtxlNNY",
+      "scope": "One has an empty sum. Zero is excluded by the membership predicate. The final value belongs to the range.",
+      "source_statement": "The first $52$ positive integers dividing the total decimal digit sum of all smaller positive integers, in increasing order, are\n\n$1, 3, 5, 7, 9, 12$  \n$15, 20, 27, 40, 45, 60$  \n$63, 80, 81, 100, 180, 181$  \n$300, 360, 363, 500, 540, 545$  \n$700, 720, 727, 900, 909, 912$  \n$915, 1137, 1140, 1200, 1500, 1560$  \n$1563, 2000, 2700, 2720, 2727, 4000$  \n$4500, 4540, 4545, 6000, 6300, 6360$  \n$6363, 8000, 8100, 8180$"
+    },
+    "dependencies": "Decimal digits, sums of finite lists, parity, natural powers and divisibility.",
+    "domains": "For a positive integer take all nonnegative integers strictly below it and sum their decimal digits. The extra zero contributes the empty sum. Require the positive integer to divide the resulting sum.",
+    "nonvacuity": "The source gives twelve as an example with total forty eight and sixteen as a nonmember. One and twenty instantiate the two parity cases.",
+    "preparer": "site-publication-692d4d5a2c46a642dc6752b9646a3437523662fd",
+    "reviewer": "site-review-j8ZF8h6x-XpjO4yvDNlp07xSxkxF3IqyLheRKtxlNNY",
+    "source_sha256": "eac39c65f161932b098c2ac0b0d87623bc34da889c4ba596a20fdfc06efc1a27",
+    "target_digest": "473ccd0a5f6e06a78848f371171d9f2b3140e584bc70ff55bf49f7972c6b0447"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Debapriyay Mukhopadhyay",
+      "Felix Fröhlich"
+    ],
+    "locator": "Debapriyay Mukhopadhyay, OEIS A316312, revision forty two, lines two through five, displayed data and membership test.",
+    "path": "README.md",
+    "prior_credit": "Debapriyay Mukhopadhyay gave the initial list and Felix Fröhlich extended it. Henry Bottomley supplied a longer table.",
+    "revision": "692d4d5a2c46a642dc6752b9646a3437523662fd",
+    "sha256": "eac39c65f161932b098c2ac0b0d87623bc34da889c4ba596a20fdfc06efc1a27"
+  },
+  "source_digest": "eac39c65f161932b098c2ac0b0d87623bc34da889c4ba596a20fdfc06efc1a27",
+  "sources": {
+    "README.md": {
+      "sha256": "eac39c65f161932b098c2ac0b0d87623bc34da889c4ba596a20fdfc06efc1a27"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Digits.Defs\n\ndef precedingDigitTotal (k : ℕ) : ℕ :=\n  ((List.range k).map (fun j => (Nat.digits 10 j).sum)).sum\n\ndef dividesDigitTotal (k : ℕ) : Prop :=\n  1 ≤ k ∧ k ∣ precedingDigitTotal k\n\ndef initialDivisors : List ℕ :=\n  [1,3,5,7,9,12,15,20,27,40,45,60,63,80,81,100,180,181,300,360,363,500,\n   540,545,700,720,727,900,909,912,915,1137,1140,1200,1500,1560,1563,\n   2000,2700,2720,2727,4000,4500,4540,4545,6000,6300,6360,6363,8000,8100,8180]\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, k ≤ 8180 → (dividesDigitTotal k ↔ k ∈ initialDivisors)\n",
+    "state": "preparing",
+    "target_digest": "473ccd0a5f6e06a78848f371171d9f2b3140e584bc70ff55bf49f7972c6b0447"
+  },
+  "target_id": "proposition"
+}
